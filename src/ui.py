@@ -1,9 +1,6 @@
-import sys
-
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
-    QApplication,
     QComboBox,
     QFileDialog,
     QHBoxLayout,
@@ -106,17 +103,3 @@ class ProjectUI(QMainWindow):
             )
         )
         self.image_label.setStyleSheet("border: 1px solid black;")
-
-
-if __name__ == "__main__":
-    from models import CustomCNN
-
-    def classify(model, image):
-        return "Modify the classify function"
-
-    models = {"CustomCNN": CustomCNN()}
-
-    app = QApplication([])
-    window = ProjectUI(models, classify)
-    window.show()
-    sys.exit(app.exec())
