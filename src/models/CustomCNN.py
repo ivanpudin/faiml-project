@@ -1,6 +1,7 @@
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
+from torch import nn
+
 
 class CustomCNN(nn.Module):
     def __init__(self):
@@ -15,7 +16,7 @@ class CustomCNN(nn.Module):
     def forward(self, input):
         output = self.pool(F.relu(self.conv1(input)))
         output = self.pool(F.relu(self.conv2(output)))
-        output = torch.flatten(output, 1) # flatten all dimensions except batch
+        output = torch.flatten(output, 1)  # flatten all dimensions except batch
         output = F.relu(self.fc1(output))
         output = F.relu(self.fc2(output))
         output = self.fc3(output)
