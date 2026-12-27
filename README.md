@@ -24,8 +24,8 @@
 ### Split
 | Set | File | Images |
 |---|---|---|
-| Training | `splits/train.csv` | 35,219 |
-| Validation | `splits/val.csv` | 3,990 |
+| Training | `splits/train.csv` | 33,359 |
+| Validation | `splits/val.csv` | 5,850 |
 | Test (official) | `splits/test.csv` | 12,630 |
 
 Training and validation were split once, by whole tracks within each class (about 90/10, seed 42).

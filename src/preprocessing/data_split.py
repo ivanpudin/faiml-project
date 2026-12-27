@@ -3,7 +3,7 @@ The split is already saved in splits/, so should NOT be run again.
 
 NOT needed when the final system runs, just for creating (and documenting) the split.
 What it does: keeps the official test set and divides the official training
-images into 90% training and 10% validation, keeping each track (photos
+images into 85% training and 15% validation, keeping each track (photos
 of the same physical sign) together. No images are moved or changed.
 
 Run from the project folder:
@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 SEED = 42
-VAL_SHARE = 0.1
+VAL_SHARE = 0.15
 
 
 def read_csv(csv_path, image_dir, root):

@@ -14,7 +14,7 @@ from PIL import Image
 
 from dataset import AUGMENT, DATA_DIR, SPLIT_DIR, load_image, read_split
 
-rows = read_split("train").sample(4, random_state=1)
+rows = read_split("train").sample(4, random_state=2)
 titles = ["Original", "Cropped", "Resized 32x32", "Augmented 1", "Augmented 2", "Augmented 3"]
 figure, axes = plt.subplots(len(rows), len(titles), figsize=(12, 8))
 
