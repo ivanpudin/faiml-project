@@ -104,3 +104,5 @@ wandb/
 mlruns/
 .gradio/
 flagged/
+data/GTSRB_*/
+!splits/*.csv
