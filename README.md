@@ -81,3 +81,19 @@ Full metrics and plots: [results/](results/). Tuning runs: [tuning/](tuning/).
     python src/train_cnn.py    # creates cnn.pth (already in the repo)
     python src/train_rf.py     # creates rf.joblib (not included, too large)
     python src/evaluate.py     # needs both files
+
+### Tuning
+
+All versions were compared on the validation set.
+
+| Folder | Settings | Validation accuracy |
+|---|---|---|
+| `cnn_scenario_1` | 3 conv layers, 3x3 filters | 98.4% |
+| `cnn_scenario_2` | 2 conv layers, 3x3 filters | 96.4% |
+| **`cnn_scenario_3` (final)** | 3 conv layers, 3x3 filters, dropout | 98.6% |
+| `cnn_scenario_4` | 3 conv layers, 5x5 filters, dropout | 99.0% |
+| `rf_scenario_1` | 100 trees | 82.0% |
+| **`rf_scenario_2` (final)** | 200 trees | 82.9% |
+| `rf_scenario_3` | 100 trees, max depth 20 | 82.6% |
+
+CNN scenario 4 scored slightly higher, but the difference is small. Scenario 3 was chosen because its validation loss was more stable and it had fewer weights.
