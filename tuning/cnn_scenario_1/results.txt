@@ -1,0 +1,15 @@
+Epoch 1: train loss 2.503, validation loss 1.092, train accuracy 0.294, validation accuracy 0.644
+Epoch 2: train loss 0.698, validation loss 0.266, train accuracy 0.778, validation accuracy 0.916
+Epoch 3: train loss 0.256, validation loss 0.177, train accuracy 0.922, validation accuracy 0.947
+Epoch 4: train loss 0.150, validation loss 0.137, train accuracy 0.955, validation accuracy 0.968
+Epoch 5: train loss 0.111, validation loss 0.150, train accuracy 0.967, validation accuracy 0.972
+Epoch 6: train loss 0.086, validation loss 0.063, train accuracy 0.975, validation accuracy 0.984
+Epoch 7: train loss 0.061, validation loss 0.112, train accuracy 0.982, validation accuracy 0.975
+Epoch 8: train loss 0.061, validation loss 0.116, train accuracy 0.981, validation accuracy 0.976
+Epoch 9: train loss 0.051, validation loss 0.138, train accuracy 0.985, validation accuracy 0.969
+Epoch 10: train loss 0.046, validation loss 0.106, train accuracy 0.986, validation accuracy 0.971
+Epoch 11: train loss 0.040, validation loss 0.138, train accuracy 0.989, validation accuracy 0.974
+Epoch 12: train loss 0.033, validation loss 0.136, train accuracy 0.990, validation accuracy 0.975
+Epoch 13: train loss 0.029, validation loss 0.105, train accuracy 0.992, validation accuracy 0.981
+Epoch 14: train loss 0.032, validation loss 0.107, train accuracy 0.990, validation accuracy 0.979
+Epoch 15: train loss 0.023, validation loss 0.099, train accuracy 0.993, validation accuracy 0.984

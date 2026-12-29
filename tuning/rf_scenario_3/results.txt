@@ -1,0 +1,2 @@
+Train accuracy: 0.9999700230822267          
+Validation accuracy: 0.8264957264957264
