@@ -1,5 +1,7 @@
 import sys
 
+import joblib
+
 from PySide6.QtWidgets import QApplication
 
 import ui
@@ -111,13 +113,18 @@ def classify(model, image_path):
 
 if __name__ == "__main__":
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    project_root = Path(__file__).resolve().parent.parent
     models = {"CustomCNN": CustomCNN()}
 
-    cnn_weight_path = Path(__file__).resolve().parent.parent / "cnn.pth"
+    cnn_weight_path = project_root / "cnn.pth"
     cnn_state_dict = torch.load(cnn_weight_path, map_location=device, weights_only=True)
     models["CustomCNN"].load_state_dict(cnn_state_dict)
     models["CustomCNN"].to(device)
     models["CustomCNN"].eval()
+
+    rf_weight_path = project_root / "rf.joblib"
+    if rf_weight_path.exists():
+        models["RandomForest"] = joblib.load(rf_weight_path)
 
     app = QApplication([])
     window = ui.ProjectUI(models, classify)
