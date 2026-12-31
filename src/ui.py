@@ -83,16 +83,17 @@ class ProjectUI(QMainWindow):
 
     def browse_image(self):
         path, _ = QFileDialog.getOpenFileName(
-            self, "Select Image", "", "Images (*.png *.jpg *.jpeg *.bmp *.gif)"
+            self, "Select Image", "", "Images (*.png *.jpg *.jpeg *.bmp *.gif *.ppm)"
         )
         if not path:
             return
 
-        self.selected_image = path
         pixmap = QPixmap(path)
         if pixmap.isNull():
             QMessageBox.warning(self, "Error", "Could not load that image.")
             return
+
+        self.selected_image = path
 
         # Scale to fit the label while keeping aspect ratio
         self.image_label.setPixmap(
