@@ -81,6 +81,7 @@ Full metrics and plots: [results/](results/). Tuning runs: [tuning/](tuning/).
     python src/train_cnn.py    # creates cnn.pth (already in the repo)
     python src/train_rf.py     # creates rf.joblib (not included, too large)
     python src/evaluate.py     # needs both files
+    python src/main.py         # starts the app, needs both files
 
 ### Tuning
 
