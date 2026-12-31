@@ -5,6 +5,8 @@ from PySide6.QtWidgets import QApplication
 import ui
 from models import CustomCNN
 
+import numpy as np
+
 import torch
 from torchvision import transforms
 
@@ -78,19 +80,31 @@ transform = transforms.Compose([
 ])
 
 def classify(model, image_path):
-    device = next(model.parameters()).device
     with Image.open(Path(image_path)) as img:
-        tensor = transform(img.convert("RGB")).unsqueeze(0).to(device)
+        rgb_image = img.convert("RGB")
 
-    model.eval()
-    with torch.inference_mode():
-        logits = model(tensor)
-        probs = torch.softmax(logits, dim=1).squeeze(0)
+    if isinstance(model, torch.nn.Module):
+        device = next(model.parameters()).device
+        tensor = transform(rgb_image).unsqueeze(0).to(device)
+        model.eval()
 
-    pred_idx = int(probs.argmax().item())
-    confidence = probs[pred_idx].item() * 100
-    label = CLASS_NAMES[pred_idx] if 0 <= pred_idx < len(CLASS_NAMES) else f"Class {pred_idx}"
+        with torch.inference_mode():
+            logits = model(tensor)
+            probs = torch.softmax(logits, dim=1).squeeze(0)
 
+        pred_id = int(probs.argmax().item())
+        confidence = probs[pred_id].item() * 100
+
+    else:
+        resized = rgb_image.resize((32, 32), resample=Image.Resampling.BILINEAR)
+        features = np.asarray(resized).flatten().reshape(1, -1)
+        probs = model.predict_proba(features)[0]
+
+        best_idx = int(np.argmax(probs))
+        pred_id = int(model.classes_[best_idx])
+        confidence = float(probs[best_idx]) * 100
+
+    label = CLASS_NAMES[pred_id] if 0 <= pred_id < len(CLASS_NAMES) else f"Class {pred_id}"
     return f"{label}\n\nConfidence: {confidence:.2f}%"
 
 
